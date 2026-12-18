@@ -1,6 +1,6 @@
 import os
 import streamlit as st
-from langchain_google_genai import GoogleGenerativeAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.vectorstores import FAISS
 from langchain.document_loaders.csv_loader import CSVLoader
 from langchain.embeddings import HuggingFaceInstructEmbeddings
@@ -11,7 +11,11 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-llm = GoogleGenerativeAI(model="models/text-bison-001",google_api_key=st.secrets["GOOGLE_API_KEY"], temperature=0)
+llm = ChatGoogleGenerativeAI(
+    model="gemini-3-flash-preview",
+    google_api_key=st.secrets["GOOGLE_API_KEY"],
+    temperature=0
+)
 instructor_embeddings= HuggingFaceInstructEmbeddings()
 vectordb_file_path="faiss_index"
 
