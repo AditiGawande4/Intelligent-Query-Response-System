@@ -8,7 +8,7 @@ question = st.text_input("Question: ")
 
 if question:
     chain = get_qa_chain()
-    response = chain(question)
+    response = chain.invoke({"query": question})
 
     st.header("Answer")
     st.write(response["result"])
